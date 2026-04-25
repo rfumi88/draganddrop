@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Запись на вокальную сессию</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Запись на вокальную сессию</h1>
+    <nav class="menu">
+      <a href="/profile">Профиль</a>
+      <a href="/rooms.html">Помещения</a>
+      <a href="/order.html">Мои заказы</a>
+      <a href="/api/auth/logout">Выйти</a>
+    </nav>
+
+    <form method="POST" action="/api/sessions" class="panel">
+      <select name="room_id" id="roomSelect" required></select>
+      <select name="record_type_id" id="typeSelect" required></select>
+      <input type="date" name="date_session" required>
+      <input type="time" name="session_start" required>
+      <input type="time" name="session_end" required>
+      <input name="phone_number" placeholder="Телефон для связи">
+      <select name="payment_method" required>
+        <option value="Наличные">Наличные</option>
+        <option value="Банковская карта">Банковская карта</option>
+        <option value="Онлайн">Онлайн</option>
+      </select>
+      <label><input type="checkbox" name="discount_card"> Есть скидочная карта</label>
+      <button>Записаться</button>
+    </form>
+  </main>
+
+  <script>
+    async function loadOptions() {
+      const rooms = await (await fetch('/api/rooms')).json();
+      const types = await (await fetch('/api/sessions/record-types')).json();
+
+      document.getElementById('roomSelect').innerHTML = rooms.map(r => `<option value="${r.id_room}">${r.room_name} — ${r.price_per_hour} ₽/час</option>`).join('');
+      document.getElementById('typeSelect').innerHTML = types.map(t => `<option value="${t.id_record_type}">${t.record_type}</option>`).join('');
+    }
+    loadOptions();
+  </script>
+</body>
+</html>

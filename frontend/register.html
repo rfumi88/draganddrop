@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container small">
+    <h1>Регистрация</h1>
+
+    <form method="POST" action="/api/auth/register" class="panel">
+      <input type="text" name="username" placeholder="Логин минимум 4 символа" required>
+      <input type="password" name="password" placeholder="Пароль минимум 6 символов" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="phone" placeholder="Телефон" required>
+      <input type="text" name="name" placeholder="Имя" required>
+      <input type="text" name="surname" placeholder="Фамилия" required>
+      <input type="text" name="last_name" placeholder="Отчество">
+      <input type="text" name="card_number" placeholder="Номер карты">
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p>Уже есть аккаунт? <a href="/login.html">Войти</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container small">
+    <h1>Вход</h1>
+
+    <form method="POST" action="/api/auth/login" class="panel">
+      <input type="text" name="username" placeholder="Логин" required>
+      <input type="password" name="password" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+    </form>
+
+    <p>Нет аккаунта? <a href="/register.html">Зарегистрироваться</a></p>
+  </main>
+</body>
+</html>

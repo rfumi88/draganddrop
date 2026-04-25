@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Услуги</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Услуги</h1>
+    <nav class="menu">
+      <a href="/profile">Профиль</a>
+      <a href="/order.html">Мои заказы</a>
+      <a href="/api/auth/logout">Выйти</a>
+    </nav>
+    <div id="services"></div>
+  </main>
+
+  <script>
+    async function loadServices() {
+      const response = await fetch('/api/services');
+      const services = await response.json();
+      const block = document.getElementById('services');
+
+      block.innerHTML = services.map(s => `
+        <div class="card">
+          <h3>${s.service_name}</h3>
+          <p>${s.description || ''}</p>
+          <p><b>Цена:</b> ${s.service_price} ₽</p>
+          <form method="POST" action="/api/orders/service">
+            <input type="hidden" name="service_id" value="${s.id_service}">
+            <input name="phone_number" placeholder="Телефон для связи">
+            <select name="payment_method" required>
+              <option value="Наличные">Наличные</option>
+              <option value="Банковская карта">Банковская карта</option>
+              <option value="Онлайн">Онлайн</option>
+            </select>
+            <button>Оформить услугу</button>
+          </form>
+        </div>
+      `).join('') || '<p>Услуг пока нет</p>';
+    }
+    loadServices();
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Помещения</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Помещения</h1>
+    <nav class="menu">
+      <a href="/profile">Профиль</a>
+      <a href="/sessions.html">Записаться на сессию</a>
+      <a href="/api/auth/logout">Выйти</a>
+    </nav>
+    <div id="rooms"></div>
+  </main>
+  <script>
+    async function loadRooms() {
+      const response = await fetch('/api/rooms');
+      const rooms = await response.json();
+      rooms.innerHTML = '';
+      document.getElementById('rooms').innerHTML = rooms.map(r => `
+        <div class="card">
+          <h3>${r.room_name}</h3>
+          <p><b>Цена:</b> ${r.price_per_hour} ₽/час</p>
+          <p><b>Вместимость:</b> ${r.capacity}</p>
+          <a class="button" href="/sessions.html">Записаться</a>
+        </div>
+      `).join('') || '<p>Помещений пока нет</p>';
+    }
+    loadRooms();
+  </script>
+</body>
+</html>
