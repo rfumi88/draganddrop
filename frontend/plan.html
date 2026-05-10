@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Задачи администратора</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Панель задач администратора</h1>
+
+    <p>
+      Управление задачами проекта
+    </p>
+
+    <a href="admin.html">
+      Назад
+    </a>
+
+  </header>
+
+  <div class="filter-panel">
+
+  <label>Фильтр:</label>
+
+  <select id="filterSelect">
+
+    <option value="all">Все задачи</option>
+
+    <option value="todo">Новые</option>
+
+    <option value="progress">В работе</option>
+
+    <option value="review">Проверка</option>
+
+    <option value="done">Готово</option>
+
+  </select>
+
+</div>
+
+
+
+  <section class="task-form">
+
+    <input
+      type="text"
+      id="taskInput"
+      placeholder="Введите задачу"
+    >
+
+    <button id="addTaskBtn">
+      Добавить
+    </button>
+
+  </section>
+
+
+
+  <div id="message"></div>
+
+  <div id="counter"></div>
+
+
+
+  <section class="board">
+
+    <div class="column">
+
+      <h2>Новые</h2>
+
+      <div
+        class="drop-zone"
+        id="todo"
+      ></div>
+
+    </div>
+
+
+
+    <div class="column">
+
+      <h2>В работе</h2>
+
+      <div
+        class="drop-zone"
+        id="progress"
+      ></div>
+
+    </div>
+
+
+
+    <div class="column">
+
+      <h2>Проверка</h2>
+
+      <div
+        class="drop-zone"
+        id="review"
+      ></div>
+
+    </div>
+
+
+
+    <div class="column">
+
+      <h2>Готово</h2>
+
+      <div
+        class="drop-zone"
+        id="done"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+
+  <script src="plann.js"></script>
+
+</body>
+</html>

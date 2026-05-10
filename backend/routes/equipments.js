@@ -35,7 +35,7 @@ router.get('/all', async (req, res) => {
 
 router.get('/categories', async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM categories ORDER BY id_category');
+    const result = await pool.query('SELECT * FROM categories ORDER BY id_category'); //ORDER BY этосортировка
     res.json(result.rows);
   } catch (error) {
     console.error(error);
@@ -43,6 +43,7 @@ router.get('/categories', async (req, res) => {
   }
 });
 
+//админ
 router.post('/', async (req, res) => {
   try {
     const { category_id, equipment_name, brand, model, deposit_amount, min_per, max_per, total_amount_eq, available_amount } = req.body;

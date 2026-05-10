@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="container">
+  <main>
     <h1>Оборудование</h1>
     <nav class="menu">
       <a href="/profile">Профиль</a>
@@ -16,36 +16,6 @@
     <div id="equipment"></div>
   </main>
 
-  <script>
-    async function loadEquipment() {
-      const response = await fetch('/api/equipments');
-      const equipment = await response.json();
-      const block = document.getElementById('equipment');
-
-      block.innerHTML = equipment.map(e => `
-        <div class="card">
-          <h3>${e.equipment_name}</h3>
-          <p>${e.brand || ''} ${e.model || ''}</p>
-          <p><b>Категория:</b> ${e.category_name}</p>
-          <p><b>Доступно:</b> ${e.available_amount}</p>
-          <p><b>Залог:</b> ${e.deposit_amount} ₽</p>
-          <form method="POST" action="/api/rents">
-            <input type="hidden" name="equipment_id" value="${e.id_equipment}">
-            <input type="date" name="start_date" required>
-            <input type="date" name="end_date" required>
-            <input name="phone_number" placeholder="Телефон для связи">
-            <select name="payment_method" required>
-              <option value="Наличные">Наличные</option>
-              <option value="Банковская карта">Банковская карта</option>
-              <option value="Онлайн">Онлайн</option>
-            </select>
-            <label><input type="checkbox" name="deposit_paid"> Залог внесён</label>
-            <button>Арендовать</button>
-          </form>
-        </div>
-      `).join('') || '<p>Оборудования пока нет</p>';
-    }
-    loadEquipment();
-  </script>
+  <script src="eq.js"></script>
 </body>
 </html>

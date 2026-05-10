@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="container">
+  <main>
     <h1>Запись на вокальную сессию</h1>
     <nav class="menu">
       <a href="/profile">Профиль</a>
@@ -32,15 +32,6 @@
     </form>
   </main>
 
-  <script>
-    async function loadOptions() {
-      const rooms = await (await fetch('/api/rooms')).json();
-      const types = await (await fetch('/api/sessions/record-types')).json();
-
-      document.getElementById('roomSelect').innerHTML = rooms.map(r => `<option value="${r.id_room}">${r.room_name} — ${r.price_per_hour} ₽/час</option>`).join('');
-      document.getElementById('typeSelect').innerHTML = types.map(t => `<option value="${t.id_record_type}">${t.record_type}</option>`).join('');
-    }
-    loadOptions();
-  </script>
+  <script src="session.js"></script>
 </body>
 </html>

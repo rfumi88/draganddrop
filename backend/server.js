@@ -15,11 +15,11 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true })); //HTTP файлы
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 function getCookie(req, name) {
-  const cookies = req.headers.cookie || '';
+  const cookies = req.headers.cookie || ''; //берет куки из запроса
   const cookie = cookies.split('; ').find(item => item.startsWith(name + '='));
   if (!cookie) return null;
   return decodeURIComponent(cookie.split('=')[1]);
@@ -30,6 +30,8 @@ function requireAuthPage(req, res, next) {
   if (!userId) return res.redirect('/login.html');
   next();
 }
+
+//req - запрос, res - ответ, next - переход к следующей странице и тд
 
 function requireAdminPage(req, res, next) {
   const role = getCookie(req, 'role');
